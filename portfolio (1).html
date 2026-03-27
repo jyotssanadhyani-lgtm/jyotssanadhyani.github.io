@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jyotssana Dhyani — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --gold: #c8973a;
+    --gold-light: #e8b96a;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --muted: #8a8070;
+    --accent-coral: #d4614a;
+    --glass: rgba(255,255,255,0.06);
+    --border: rgba(200,151,58,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom-color: var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 60px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 18vw, 280px);
+    color: rgba(200,151,58,0.04);
+    line-height: 1;
+    user-select: none;
+    white-space: nowrap;
+    letter-spacing: -5px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-label::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 1.0;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-tagline {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    max-width: 420px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+  .stat {
+    border-left: 1px solid var(--border);
+    padding-left: 20px;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: 14px 36px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    padding: 14px 36px;
+    border: 1px solid var(--border);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* Hero image side */
+  .hero-visual {
+    position: relative;
+  }
+  .hero-img-frame {
+    position: relative;
+    display: inline-block;
+  }
+  .hero-img-frame::before {
+    content: '';
+    position: absolute;
+    top: -12px; right: -12px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--gold);
+    opacity: 0.3;
+    z-index: 0;
+  }
+  .hero-img-frame::after {
+    content: '';
+    position: absolute;
+    bottom: -12px; left: -12px;
+    width: 60%; height: 60%;
+    border: 1px solid var(--gold);
+    opacity: 0.15;
+  }
+  .hero-img {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: top;
+    filter: grayscale(20%) contrast(1.05);
+    position: relative;
+    z-index: 1;
+    display: block;
+  }
+  .hero-img-placeholder {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, rgba(200,151,58,0.1) 0%, rgba(10,22,40,0.8) 100%);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .initials {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.6;
+    letter-spacing: 8px;
+  }
+  .hero-caption {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .hero-floating-tag {
+    position: absolute;
+    bottom: 30px;
+    right: -20px;
+    background: rgba(200,151,58,0.12);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    padding: 16px 24px;
+    z-index: 2;
+  }
+  .floating-tag-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .floating-tag-value {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-top: 2px;
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    letter-spacing: -1px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ABOUT */
+  #about {
+    background: rgba(255,255,255,0.02);
+    max-width: 100%;
+    padding: 100px 60px;
+  }
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 19px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.8);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .about-text p strong {
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .skill-card {
+    border: 1px solid var(--border);
+    padding: 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,151,58,0.06) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-card:hover { border-color: rgba(200,151,58,0.5); }
+  .skill-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  .skill-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .skill-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 60px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -44px;
+    top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+  }
+  .timeline-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .timeline-location {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .timeline-role {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .timeline-company {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .timeline-bullets li {
+    font-size: 16px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.6;
+    padding-left: 20px;
+    position: relative;
+  }
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .project-card {
+    border: 1px solid var(--border);
+    padding: 36px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .project-card:hover::after { transform: scaleX(1); }
+  .project-card:hover {
+    background: rgba(200,151,58,0.04);
+    transform: translateY(-4px);
+  }
+  .project-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(200,151,58,0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .project-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .project-type::before {
+    content: '';
+    width: 20px; height: 1px;
+    background: var(--gold);
+  }
+  .project-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .project-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* HIGHLIGHT: Country Risk */
+  .risk-highlight {
+    background: linear-gradient(135deg, rgba(200,151,58,0.06) 0%, rgba(10,22,40,0) 100%);
+    border: 1px solid var(--border);
+    padding: 48px;
+    margin: 40px 0;
+    position: relative;
+  }
+  .risk-highlight::before {
+    content: 'FEATURED ANALYSIS';
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    position: absolute;
+    top: -6px;
+    left: 40px;
+    background: var(--navy);
+    padding: 0 12px;
+  }
+  .risk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .risk-metric {
+    text-align: center;
+    padding: 24px;
+    border: 1px solid var(--border);
+  }
+  .risk-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .risk-value.political { color: #6ab0e8; }
+  .risk-value.financial { color: var(--accent-coral); }
+  .risk-value.overall { color: var(--gold); }
+  .risk-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .risk-factors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .factor-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .factor-bar-wrap {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .factor-bar {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+  .factor-name { font-size: 13px; color: rgba(245,240,232,0.7); min-width: 120px; }
+  .factor-score {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    min-width: 24px;
+    text-align: right;
+  }
+
+  /* SOCIAL PROOF */
+  .social-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .social-stat-big {
+    text-align: center;
+  }
+  .social-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .social-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .social-details h3 {
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .social-details p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .social-metrics {
+    display: flex;
+    gap: 32px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .social-metric {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    min-width: 100px;
+  }
+  .sm-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .sm-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* PRICING SNAPSHOT */
+  .pricing-snapshot {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    padding: 40px;
+  }
+  .pricing-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .cost-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .cost-name { font-size: 15px; color: rgba(245,240,232,0.7); }
+  .cost-amount {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+  }
+  .cost-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0 0;
+    margin-top: 4px;
+  }
+  .cost-total .cost-name {
+    font-weight: 600;
+    color: var(--cream);
+    font-size: 17px;
+  }
+  .cost-total .cost-amount {
+    font-size: 17px;
+    color: var(--gold-light);
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .edu-card {
+    border: 1px solid var(--border);
+    padding: 36px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .edu-card.featured {
+    background: linear-gradient(135deg, rgba(200,151,58,0.06) 0%, transparent 100%);
+    border-color: rgba(200,151,58,0.4);
+  }
+  .edu-badge {
+    position: absolute;
+    top: -1px; right: 20px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .edu-school {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .edu-degree {
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+  .edu-gpa {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .edu-fields {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  #contact {
+    text-align: center;
+    padding: 120px 60px;
+    max-width: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(200,151,58,0.04));
+  }
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+  .contact-title em { font-style: italic; color: var(--gold-light); }
+  .contact-subtitle {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .contact-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+  }
+  .contact-link:hover { color: var(--gold); }
+  .contact-link span { font-size: 14px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+  .footer-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.8s ease forwards; }
+  .fade-up-1 { animation-delay: 0.1s; }
+  .fade-up-2 { animation-delay: 0.25s; }
+  .fade-up-3 { animation-delay: 0.4s; }
+  .fade-up-4 { animation-delay: 0.55s; }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    #hero { padding: 100px 24px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-bg-text { display: none; }
+    section { padding: 80px 24px; }
+    #about { padding: 80px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .risk-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .pricing-row { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .social-card { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; padding: 24px; }
+    .hero-floating-tag { position: static; margin-top: 24px; }
+    .scroll-indicator { left: 24px; }
+    #contact { padding: 80px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">JD</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">DHYANI</div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-label fade-up fade-up-1">Available for Internship · 2026</div>
+      <h1 class="fade-up fade-up-2">
+        Jyotssana<br>
+        <em>Dhyani</em>
+      </h1>
+      <p class="hero-tagline fade-up fade-up-3">
+        Growth Marketing & Business Strategy specialist. Building markets, analysing risk, and driving impact — from UAE pricing models to 52K viral campaigns.
+      </p>
+      <div class="hero-stats fade-up fade-up-3">
+        <div class="stat">
+          <div class="stat-num">18.5</div>
+          <div class="stat-label">GPA / 20</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">52K</div>
+          <div class="stat-label">Likes · Viral Reel</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">48K</div>
+          <div class="stat-label">Followers Led</div>
+        </div>
+      </div>
+      <div class="cta-group fade-up fade-up-4">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="mailto:jyotssanadhyani@gmail.com" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up fade-up-2">
+      <div class="hero-img-frame">
+        <div class="hero-img-placeholder">
+          <div class="initials">JD</div>
+          <div class="hero-caption">Jyotssana Dhyani</div>
+        </div>
+        <div class="hero-floating-tag">
+          <div class="floating-tag-label">Currently at</div>
+          <div class="floating-tag-value" style="font-size:16px;">EM Normandie</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="about-inner">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About <em>Me</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Final-year student at <strong>EM Normandie Business School</strong>, specialising in international logistics and digital business. I bring a rare combination of <strong>analytical rigor and creative instinct</strong> — from building country risk models to managing viral social campaigns.
+        </p>
+        <p>
+          My internship at <strong>MH Alshaya Group</strong> in Dubai & Kuwait gave me hands-on experience managing CRM pipelines and KPI dashboards in a high-stakes retail B2B environment. I'm now heading to <strong>Toulouse Business School</strong> for a Master's in Corporate Finance & Sales Management.
+        </p>
+        <p>
+          Fluent in <strong>English (C1), Hindi, Arabic</strong> and progressing rapidly in French — I thrive in multilingual, cross-functional environments.
+        </p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">📊</div>
+          <div class="skill-name">Growth Marketing</div>
+          <div class="skill-desc">KPI management, conversion tracking, performance analysis</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🌍</div>
+          <div class="skill-name">Market Analysis</div>
+          <div class="skill-desc">Country risk assessment, competitive intelligence</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🤝</div>
+          <div class="skill-name">B2B Strategy</div>
+          <div class="skill-desc">Pipeline management, CRM, business development</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">📱</div>
+          <div class="skill-name">Digital Campaigns</div>
+          <div class="skill-desc">Social strategy, content creation, engagement analytics</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title"><em>Experience</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">Jul 2024 – Sep 2024</span>
+        <span class="timeline-location">📍 Dubai & Kuwait</span>
+      </div>
+      <div class="timeline-role">Sales & Operations Intern</div>
+      <div class="timeline-company">MH Alshaya Group · Retail B2B</div>
+      <ul class="timeline-bullets">
+        <li>Analysed KPIs including sales volume, conversion rates and commercial performance across multiple retail verticals</li>
+        <li>Managed CRM tracking systems and collaborated cross-functionally in an international environment</li>
+        <li>Maintained the mothercare.com.kw website and contributed to digital content creation</li>
+        <li>Developed understanding of complex B2B pipeline models in Middle Eastern retail markets</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">Sep 2024 – Dec 2025</span>
+        <span class="timeline-location">📍 Lyon, France</span>
+      </div>
+      <div class="timeline-role">Head of PR & Financial Projects</div>
+      <div class="timeline-company">CLES-FACIL · INSA Lyon Rocket & Orbital Club</div>
+      <ul class="timeline-bullets">
+        <li>Led PR and communication strategy, coordinating cross-functional teams of engineers and project managers</li>
+        <li>Managed budgeting and financial planning for competitive aerospace projects</li>
+        <li>Oversaw communication planning and execution across all club channels</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">Sep 2023 – Sep 2025</span>
+        <span class="timeline-location">📍 Le Havre, France</span>
+      </div>
+      <div class="timeline-role">Co-Founder</div>
+      <div class="timeline-company">AI Application Startup · EM Normandie Incubator</div>
+      <ul class="timeline-bullets">
+        <li>Co-developed an AI-based application within the EM Normandie startup incubator</li>
+        <li>Conducted full market analysis and structured the business model from zero</li>
+        <li>Collaborated with an international founding team on strategic product development</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-date">2025 – Present</span>
+        <span class="timeline-location">📍 India</span>
+      </div>
+      <div class="timeline-role">Marketing Manager & Team Leader</div>
+      <div class="timeline-company">Team Paw Diaries · Animal Rescue NGO</div>
+      <ul class="timeline-bullets">
+        <li>Led and coordinated a team of 30+ volunteers across rescue, vaccination and foster operations</li>
+        <li>Managed digital campaigns that generated 52K+ likes on a single reel and grew the page to 48.4K followers</li>
+        <li>Contributed to financial monitoring, budgeting and fundraising event organisation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Featured <em>Work</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Country Risk Card (full width) -->
+  <div class="risk-highlight">
+    <h3 style="font-size:26px;font-weight:400;margin-bottom:8px;">Country Risk Assessment — UAE Market</h3>
+    <p style="color:var(--muted);font-size:15px;">Macro & micro-level risk modelling using weighted scoring across political and financial dimensions.</p>
+    <div class="risk-grid">
+      <div class="risk-metric">
+        <div class="risk-value political">1.75</div>
+        <div class="risk-label">Political Risk Score</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">Tax policy · Sanctions · Regulatory</p>
+      </div>
+      <div class="risk-metric">
+        <div class="risk-value financial">3.65</div>
+        <div class="risk-label">Financial Risk Score</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">Competition · Gov. demand · Exchange rate</p>
+      </div>
+      <div class="risk-metric">
+        <div class="risk-value overall">3.37</div>
+        <div class="risk-label">Overall Country Risk</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">Weighted: Political 15% · Financial 85%</p>
+      </div>
+    </div>
+    <div class="risk-factors">
+      <div>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:12px;">POLITICAL FACTORS</p>
+        <div class="factor-row" style="margin-bottom:10px;">
+          <span class="factor-name">Tax Policy</span>
+          <div class="factor-bar-wrap"><div class="factor-bar" style="width:20%"></div></div>
+          <span class="factor-score">1</span>
+        </div>
+        <div class="factor-row" style="margin-bottom:10px;">
+          <span class="factor-name">Trade Wars</span>
+          <div class="factor-bar-wrap"><div class="factor-bar" style="width:60%"></div></div>
+          <span class="factor-score">3</span>
+        </div>
+        <div class="factor-row" style="margin-bottom:10px;">
+          <span class="factor-name">Regulatory</span>
+          <div class="factor-bar-wrap"><div class="factor-bar" style="width:40%"></div></div>
+          <span class="factor-score">2</span>
+        </div>
+      </div>
+      <div>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:12px;">FINANCIAL FACTORS</p>
+        <div class="factor-row" style="margin-bottom:10px;">
+          <span class="factor-name">Competition</span>
+          <div class="factor-bar-wrap"><div class="factor-bar" style="width:80%"></div></div>
+          <span class="factor-score">4</span>
+        </div>
+        <div class="factor-row" style="margin-bottom:10px;">
+          <span class="factor-name">Gov. Demand</span>
+          <div class="factor-bar-wrap"><div class="factor-bar" style="width:60%"></div></div>
+          <span class="factor-score">3</span>
+        </div>
+        <div class="factor-row" style="margin-bottom:10px;">
+          <span class="factor-name">Inflation</span>
+          <div class="factor-bar-wrap"><div class="factor-bar" style="width:40%"></div></div>
+          <span class="factor-score">2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing Strategy -->
+  <div style="margin: 40px 0;">
+    <h3 style="font-size:22px;font-weight:400;margin-bottom:8px;font-style:italic;">SolCool — UAE Market Pricing Strategy</h3>
+    <p style="color:var(--muted);font-size:15px;margin-bottom:24px;">Full cost structure modelling for a solar cooling pod product launch in the UAE market.</p>
+    <div class="pricing-snapshot">
+      <div class="pricing-row">
+        <div>
+          <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:16px;">VARIABLE COSTS / UNIT</p>
+          <div class="cost-item"><span class="cost-name">Solar Panels (Jinko 5.8kW)</span><span class="cost-amount">AED 3,000</span></div>
+          <div class="cost-item"><span class="cost-name">Batteries (Deye)</span><span class="cost-amount">AED 6,500</span></div>
+          <div class="cost-item"><span class="cost-name">Cooling System</span><span class="cost-amount">AED 5,000</span></div>
+          <div class="cost-item"><span class="cost-name">Pod Base & Frame</span><span class="cost-amount">AED 6,000</span></div>
+          <div class="cost-item"><span class="cost-name">Labour + Packaging</span><span class="cost-amount">AED 1,200</span></div>
+          <div class="cost-item"><span class="cost-name">Transport & Warranty</span><span class="cost-amount">AED 1,200</span></div>
+          <div class="cost-total"><span class="cost-name">Total Variable</span><span class="cost-amount">AED 23,900</span></div>
+        </div>
+        <div>
+          <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:16px;">FIXED COSTS (ANNUAL)</p>
+          <div class="cost-item"><span class="cost-name">Rent</span><span class="cost-amount">AED 150,000</span></div>
+          <div class="cost-item"><span class="cost-name">Production Machinery</span><span class="cost-amount">AED 370,000</span></div>
+          <div class="cost-item"><span class="cost-name">Testing Equipment</span><span class="cost-amount">AED 120,000</span></div>
+          <div class="cost-item"><span class="cost-name">Fixed Labour (11 staff)</span><span class="cost-amount">AED 1,110,000</span></div>
+          <div class="cost-item"><span class="cost-name">Licensing & Utilities</span><span class="cost-amount">AED 90,000</span></div>
+          <div class="cost-total"><span class="cost-name">Total Fixed</span><span class="cost-amount">AED 1,732,800</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Other projects -->
+  <div class="projects-grid" style="margin-top:40px;">
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-type">NGO Leadership</div>
+      <div class="project-title">Team Paw Diaries</div>
+      <div class="project-desc">Marketing Manager for an animal rescue NGO feeding 110+ street dogs daily. Grew the page from scratch to 48.4K followers through strategic content and campaign management.</div>
+      <div class="project-tags">
+        <span class="tag">Social Strategy</span>
+        <span class="tag">Team of 30</span>
+        <span class="tag">Fundraising</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <div class="project-type">AI Startup</div>
+      <div class="project-title">AI Application — EM Normandie Incubator</div>
+      <div class="project-desc">Co-founded an AI startup within the EM Normandie incubator. Developed the market analysis, defined the business model and led strategic development with an international team.</div>
+      <div class="project-tags">
+        <span class="tag">Entrepreneurship</span>
+        <span class="tag">Market Analysis</span>
+        <span class="tag">AI</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">06</div>
+      <div class="project-type">Consulting</div>
+      <div class="project-title">Éloge du Monde — Hotel Development</div>
+      <div class="project-desc">Contributed to financial planning and launch budget for a boutique hotel project in Pondicherry, India. Researched partnerships and commercial opportunities.</div>
+      <div class="project-tags">
+        <span class="tag">Financial Planning</span>
+        <span class="tag">Hospitality</span>
+        <span class="tag">BD</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social Proof -->
+  <div style="margin-top:48px;">
+    <div class="social-card">
+      <div class="social-stat-big">
+        <div class="social-num">52K</div>
+        <div class="social-sub">Likes · Single Reel</div>
+      </div>
+      <div class="social-details">
+        <h3>Viral Campaign — Team Paw Diaries</h3>
+        <p>Led the digital strategy for @teampawdiaries, an animal rescue NGO based in Kalyan, Mumbai. A single reel posted on 24 February garnered over 52,200 likes, demonstrating high-impact content strategy and community engagement at scale.</p>
+        <div class="social-metrics">
+          <div class="social-metric">
+            <div class="sm-value">48.4K</div>
+            <div class="sm-label">Followers</div>
+          </div>
+          <div class="social-metric">
+            <div class="sm-value">1,638</div>
+            <div class="sm-label">Posts</div>
+          </div>
+          <div class="social-metric">
+            <div class="sm-value">110+</div>
+            <div class="sm-label">Dogs Fed Daily</div>
+          </div>
+          <div class="social-metric">
+            <div class="sm-value">30+</div>
+            <div class="sm-label">Volunteers Led</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:rgba(255,255,255,0.015);max-width:100%;padding:100px 60px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title"><em>Education</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card featured">
+        <div class="edu-badge">Current</div>
+        <div class="edu-school">EM Normandie Business School</div>
+        <div class="edu-degree">Bachelor in International Management, 3rd Year</div>
+        <div class="edu-gpa">GPA: 18.5 / 20</div>
+        <div class="edu-fields">International Logistics · Corporate Finance · B2B Business Development · International Market Analysis</div>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:16px;letter-spacing:1px;">Le Havre, France · 2023 – July 2026</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-badge" style="background:rgba(200,151,58,0.15);color:var(--gold);">Confirmed</div>
+        <div class="edu-school">Toulouse Business School</div>
+        <div class="edu-degree">Master in Corporate Finance & Sales Management</div>
+        <div class="edu-gpa" style="color:var(--muted);">Admission Confirmed</div>
+        <div class="edu-fields">Corporate Finance · Commercial Strategy · B2B Development</div>
+        <p style="font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-top:16px;letter-spacing:1px;">Toulouse, France · 2026</p>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div style="margin-top:48px;">
+      <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);margin-bottom:24px;text-transform:uppercase;">Languages & Certifications</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div style="border:1px solid var(--border);padding:24px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🇬🇧</div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:4px;">English</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);">C1 · Cambridge Certified</div>
+        </div>
+        <div style="border:1px solid var(--border);padding:24px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🇫🇷</div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:4px;">French</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);">Intermediate · In Progress</div>
+        </div>
+        <div style="border:1px solid var(--border);padding:24px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🇮🇳</div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:4px;">Hindi</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);">Bilingual</div>
+        </div>
+        <div style="border:1px solid var(--border);padding:24px;text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🌙</div>
+          <div style="font-size:16px;font-weight:600;margin-bottom:4px;">Arabic</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);">Conversational</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-inner">
+    <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--gold);margin-bottom:24px;">OPEN TO INTERNSHIPS · 4–6 MONTHS</p>
+    <h2 class="contact-title">Let's build<br><em>something</em><br>together.</h2>
+    <p class="contact-subtitle">Currently seeking a 4–6 month internship in Growth Marketing, Strategy or Business Development. Based in Le Havre, open globally.</p>
+    <a href="mailto:jyotssanadhyani@gmail.com" class="btn-primary" style="display:inline-block;">jyotssanadhyani@gmail.com</a>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/jyotssana-d702518276/" target="_blank" class="contact-link">
+        <span>🔗</span> LinkedIn
+      </a>
+      <a href="https://www.instagram.com/teampawdiaries" target="_blank" class="contact-link">
+        <span>📷</span> @teampawdiaries
+      </a>
+      <a href="tel:+33745669568" class="contact-link">
+        <span>📞</span> +33 7 45 66 95 68
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">JYOTSSANA DHYANI</div>
+  <div class="footer-note">© 2026 · Le Havre, France · Seeking Internship</div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+  });
+  function animateRing() {
+    rx += (mx - rx - 16) * 0.12;
+    ry += (my - ry - 16) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Timeline reveal
+  const items = document.querySelectorAll('.timeline-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  items.forEach(i => obs.observe(i));
+
+  // Smooth reveal on scroll for project cards
+  const cards = document.querySelectorAll('.project-card, .skill-card');
+  const cardObs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(20px)';
+    c.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    cardObs.observe(c);
+  });
+</script>
+</body>
+</html>
